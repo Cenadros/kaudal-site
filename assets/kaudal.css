@@ -1,0 +1,198 @@
+/* Kaudal — «Sobres suaves». Tokens espejo de Sources/Kaudal/Theme/KaudalTheme.swift */
+
+:root {
+  --bg: #F1ECE3;
+  --card: #FFFFFF;
+  --ink: #221E18;
+  --muted: #8A8072;
+  --muted-2: #6E6559;
+  --accent: #26786D;
+  --accent-text: #26786D;
+  --accent-tint: rgba(38, 120, 109, 0.13);
+  --separator: rgba(34, 30, 24, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1C1915;
+    --card: #2A2620;
+    --ink: #F2EDE3;
+    --muted: #9C9282;
+    --muted-2: #B3A896;
+    --accent: #26786D;
+    --accent-text: #55B3A6;
+    --accent-tint: rgba(63, 160, 147, 0.19);
+    --separator: rgba(242, 237, 227, 0.09);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { color-scheme: light dark; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Instrument Sans", -apple-system, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 41rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+a { color: var(--accent-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- Cabecera ---------- */
+
+.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 0 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: block;
+}
+
+.lang {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.lang a { text-decoration: none; color: var(--muted); }
+.lang a:hover { color: var(--accent-text); }
+.lang span { color: var(--accent-text); }
+.lang .sep { color: var(--separator); padding: 0 0.15rem; }
+
+/* ---------- Titulares ---------- */
+
+header.hero { padding: 4.5rem 0 0; }
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-text);
+  margin-bottom: 0.9rem;
+}
+
+h1 {
+  font-family: "Newsreader", "New York", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.3rem, 7vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+h1 em, h2 em {
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+.lede {
+  margin-top: 1.4rem;
+  font-size: 1.125rem;
+  color: var(--muted-2);
+  max-width: 34rem;
+}
+
+/* La solapa: firma de la casa (el sobre que se abre). Una por página. */
+.flap {
+  display: block;
+  margin: 2.6rem 0 0;
+  color: var(--accent-text);
+}
+
+/* ---------- Secciones ---------- */
+
+main section { margin-top: 2.6rem; }
+
+main section + section {
+  border-top: 1px solid var(--separator);
+  padding-top: 2.4rem;
+}
+
+h2 {
+  font-family: "Newsreader", "New York", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  margin-bottom: 0.7rem;
+}
+
+section p + p { margin-top: 0.8rem; }
+
+section ul { margin: 0.8rem 0 0 1.2rem; }
+section li + li { margin-top: 0.45rem; }
+
+.note {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--accent-tint);
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.meta { font-size: 0.875rem; color: var(--muted); }
+
+/* ---------- Portada ---------- */
+
+.features { list-style: none; margin: 2rem 0 0; }
+.features li {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--separator);
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.features li:last-child { border-bottom: 1px solid var(--separator); }
+.features .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent-text);
+  flex: none;
+  transform: translateY(-2px);
+}
+.features strong { font-weight: 600; }
+
+.availability { margin-top: 1.6rem; color: var(--muted-2); font-size: 0.9375rem; }
+
+/* ---------- Pie ---------- */
+
+footer.site-foot {
+  margin-top: 4.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--separator);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+footer.site-foot a { color: var(--muted); }
+footer.site-foot a:hover { color: var(--accent-text); }
